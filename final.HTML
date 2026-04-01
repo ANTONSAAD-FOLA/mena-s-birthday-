@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>🎉 Happy Birthday Mena🎂</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff416c, #ffb347);
+            color: #fff;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 40px 20px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            animation: glow 2s infinite alternate;
+        }
+
+        header h2 {
+            margin-top: 15px;
+            font-size: 1.6rem;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* تنسيقات العداد الجديد */
+        .counter-wrapper {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #age-counter {
+            font-size: 6rem;
+            font-weight: bold;
+            line-height: 1;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-variant-numeric: tabular-nums; /* لثبات عرض الأرقام أثناء العد */
+        }
+
+        /* كلاس يتم إضافته عند اكتمال العد */
+        .counter-finished {
+            color: #ffd700; /* لون ذهبي */
+            transform: scale(1.3);
+            text-shadow: 0 0 20px #ffd700, 0 0 40px #ff8c00;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff;
+            }
+            to {
+                text-shadow: 0 0 30px #ffd700, 0 0 50px #ffcc00;
+            }
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 480px;
+            border-radius: 15px;
+            border: none;
+        }
+
+        footer {
+            margin: 30px 0;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        /* Decorations */
+        .falling {
+            position: fixed;
+            top: -10px;
+            font-size: 1.5rem;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            z-index: 9999;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎉 Happy Birthday Mena! 🎉</h1>
+        <h2>كل سنة وانت طيب يا اخوياا 🎂</h2>
+        
+        <div class="counter-wrapper">
+            <span id="age-counter">0</span>
+        </div>
+
+        <p>وعقبال مليون سنة، وإن شاء الله تحقق كل اللي نفسك فيه 🎁✨</p>
+    </header>
+
+    <section class="video-container">
+        <iframe 
+            src="https://www.dropbox.com/scl/fi/y8i4cmkd0mjmzhnmt2tc9/lv_7551794450779917621_.mp4?rlkey=qva6ipu9qk8996kaoijy83dun&st=hjhfgd37&raw=1"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+        </iframe>
+    </section>
+
+    <footer>
+        🎄 Birthday Theme – Made with Love 🎄
+    </footer>
+
+    <script>
+        // --- الكود الأصلي للزينة المتساقطة ---
+        const icons = ["🎉", "🎂", "🎁", "✨", "❄️"];
+
+        function createDecoration() {
+            const el = document.createElement("div");
+            el.classList.add("falling");
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+
+            el.style.left = Math.random() * window.innerWidth + "px";
+            el.style.animationDuration = (3 + Math.random() * 5) + "s";
+            el.style.opacity = Math.random();
+            el.style.fontSize = (14 + Math.random() * 22) + "px";
+
+            document.body.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, 8000);
+        }
+
+        setInterval(createDecoration, 250);
+
+        // --- الكود الجديد للعداد والانفجار ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const counterElement = document.getElementById("age-counter");
+            const targetNumber = 24;
+            let currentNumber = 0;
+            
+            // سرعة العد (كلما قل الرقم زادت السرعة)
+            const speed = 80; 
+
+            const updateCounter = () => {
+                if (currentNumber < targetNumber) {
+                    currentNumber++;
+                    counterElement.innerText = currentNumber;
+                    setTimeout(updateCounter, speed);
+                } else {
+                    // عند الوصول لرقم 24
+                    finishAnimation();
+                }
+            };
+
+            // تشغيل العداد بعد ثانية من تحميل الصفحة
+            setTimeout(updateCounter, 1000);
+
+            function finishAnimation() {
+                // إضافة تأثير التوهج واللون الذهبي
+                counterElement.classList.add("counter-finished");
+                
+                // تشغيل انفجار الزينة (Confetti)
+                fireConfetti();
+            }
+
+            function fireConfetti() {
+                // تأثير انفجار احترافي من الجانبين
+                const duration = 3 * 1000;
+                const end = Date.now() + duration;
+
+                (function frame() {
+                    // إعداد الانفجار
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#ffffff', '#ffd700', '#ff0000']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#ffffff', '#ffd700', '#ff0000']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+                
+                // انفجار كبير في المنتصف
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 150,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#FFD700', '#FFFFFF'] // ذهبي وأبيض
+                    });
+                }, 200);
+            }
+        });
+    </script>
+
+</body>
+</html>
